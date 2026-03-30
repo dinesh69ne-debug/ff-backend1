@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "https://ff-backend-gnas.onrender.com"; // 🔥 added
+const API = "https://ff-backend-gnas.onrender.com";
 
 export default function Admin() {
   const [data, setData] = useState<any[]>([]);
@@ -15,14 +15,17 @@ export default function Admin() {
     total_slots: "",
   });
 
+  // 🔥 FETCH DATA
   const fetchData = async () => {
-    const res = await fetch(`${API}/submissions`);   // 🔥 FIXED
-    setData(await res.json());
+    const res = await fetch(`${API}/submissions`);
+    const json = await res.json();
+    setData(json);
   };
 
   const fetchMatches = async () => {
-    const res = await fetch(`${API}/matches`);   // 🔥 FIXED
-    setMatches(await res.json());
+    const res = await fetch(`${API}/matches`);
+    const json = await res.json();
+    setMatches(json);
   };
 
   useEffect(() => {
@@ -30,8 +33,9 @@ export default function Admin() {
     fetchMatches();
   }, []);
 
+  // 🔥 APPROVE / REMOVE
   const approve = async (item: any) => {
-    await fetch(`${API}/approve`, {   // 🔥 FIXED
+    await fetch(`${API}/approve`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -42,8 +46,9 @@ export default function Admin() {
     fetchData();
   };
 
+  // 🔥 UPDATE MATCH
   const updateMatch = async (m: any) => {
-    await fetch(`${API}/update-match/${m.id}`, {   // 🔥 FIXED
+    await fetch(`${API}/update-match/${m.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -60,23 +65,25 @@ export default function Admin() {
     alert("Updated!");
   };
 
+  // 🔥 DELETE MATCH
   const deleteMatch = async (id: number) => {
     if (!confirm("Delete this match?")) return;
 
-    await fetch(`${API}/delete-match/${id}`, {   // 🔥 FIXED
+    await fetch(`${API}/delete-match/${id}`, {
       method: "DELETE",
     });
 
     fetchMatches();
   };
 
+  // 🔥 CREATE MATCH
   const createMatch = async () => {
     if (!newMatch.title || !newMatch.fee || !newMatch.total_slots) {
       alert("Fill all fields");
       return;
     }
 
-    await fetch(`${API}/create-match`, {   // 🔥 FIXED
+    await fetch(`${API}/create-match`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -88,16 +95,18 @@ export default function Admin() {
     fetchMatches();
   };
 
+  // 🔥 CLEAR ALL
   const clearAll = async () => {
     if (!confirm("Delete ALL submissions?")) return;
 
-    await fetch(`${API}/clear-submissions`, {   // 🔥 FIXED
+    await fetch(`${API}/clear-submissions`, {
       method: "DELETE",
     });
 
     fetchData();
   };
 
+  // 🔍 FILTER
   const filteredData = data.filter((item) => {
     const matchesFilter =
       filter === "all" || item.status === filter;
